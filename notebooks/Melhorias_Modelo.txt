@@ -1,0 +1,117 @@
+1 — Melhorias de curto prazo (alto impacto, baixo/medio esforço)
+
+Ajuste de hiperparâmetros (Grid/Random/Optuna)
+
+O que: testar C em LogisticRegression, alpha em MultinomialNB, max_features e ngram_range do TF-IDF.
+
+Porquê: muitas vezes ganhas 1–3% só com tuning.
+
+Ferramentas: GridSearchCV, RandomizedSearchCV (scikit-learn) ou optuna para busca mais eficiente.
+
+Escolha de n-gramas e pré-processamento fino
+
+O que: comparar (1,1), (1,2), (1,3) e com/sem lematização, remover/ manter negadores, normalização de contrações.
+
+Porquê: bigramas capturam frases como “not good” que são cruciais para sentimento.
+
+Thresholding / otimização do cutoff
+
+O que: em vez de 0.5, escolher threshold que maximize F1 ou outra métrica (validação).
+
+Porquê: melhora performance segundo a métrica que importa ao negócio.
+
+2 — Melhorias médias (medio impacto, médio esforço)
+
+Calibração de probabilidades
+
+O que: CalibratedClassifierCV para probabilidades mais fiáveis.
+
+Porquê: útil se fores usar scores para ranking, UI ou decisões com risco.
+
+Enriquecer features
+
+O que: features simples além do TF-IDF — comprimento da review, nº de exclamações, presença de emojis, counts de palavras positivas/negativas (lexicons).
+
+Porquê: melhora robustez do modelo com sinais que TF-IDF não captura diretamente.
+
+Análise de erros (error analysis)
+
+O que: inspecionar falsos positivos/negativos, agrupar por padrões (sarcasmo, negadores, reviews longas).
+
+Porquê: orienta melhorias específicas (ex.: sarcasmo precisa de features/contexto).
+
+3 — Melhorias avançadas (alto impacto, maior esforço / compute)
+
+Embeddings pré-treinados
+
+O que: usar Word2Vec/GloVe/FastText + representar por pooling (mean/max) ou usar embeddings contextuais.
+
+Ferramentas: gensim (Word2Vec), carregar GloVe e transformar em matrix.
+
+Porquê: captura semântica além do TF-IDF.
+
+Modelos Transformers (fine-tuning)
+
+O que: fine-tunar BERT/DistilBERT/ALBERT com transformers (Hugging Face).
+
+Porquê: geralmente superam modelos clássicos em NLP — melhor para nuances, sarcasmo, contexto.
+
+Trade-off: requer GPU e mais tempo de treino, mas yields significativos.
+
+Ensemble de modelos
+
+O que: combinar LogisticRegression + BERT (stacking ou média de probabilidades).
+
+Porquê: muitas vezes melhora robustez e performance.
+
+4 — Produção & MLOps (escalabilidade/uso real)
+
+Pipeline reprodutível
+
+O que: empacotar pré-processamento + vetorizador + modelo (joblib, MLflow).
+
+Porquê: deployment e reprodução em produção/testes.
+
+Deploy rápido
+
+O que: Flask/FastAPI para um endpoint que recebe texto e devolve sentimento+score.
+
+Porquê: demonstra capacidade de levar modelo para produção.
+
+Monitorização e recalibração
+
+O que: logs das previsões, drift detection, re-treino periódico.
+
+Porquê: modelos degradam-se com o tempo.
+
+5 — Explicabilidade, avaliação e qualidade
+
+Explainability (LIME / SHAP)
+
+O que: explicar previsões individuais (quais tokens influenciaram).
+
+Porquê: útil em entrevistas e para confiança dos utilizadores.
+
+Avaliação por subgrupos
+
+O que: avaliar desempenho por comprimento do review, por rating, por presença de perguntas, etc.
+
+Porquê: revela vieses e pontos fracos.
+
+Data augmentation / labeling
+
+O que: aumentar dados com back-translation, ou rotular mais exemplos difíceis.
+
+Porquê: ajuda em classes/rubricas raras ou para sarcasmo.
+
+Plano de ação sugerido (para 2–4 semanas)
+
+Tunar TF-IDF + Logistic (Grid/Random/Optuna) — 2–3 dias.
+
+Fazer análise de erros detalhada e adicionar features simples — 2–3 dias.
+
+Testar embeddings (GloVe mean pooling) — 3–4 dias.
+
+Fine-tuning DistilBERT (se tiveres GPU) — 1 semana.
+
+Empacotar modelo + endpoint simples — 2–3 dias.

@@ -1,0 +1,25 @@
+📊 Análise dos Resultados – Logistic Regression (IMDb Sentiment Analysis)
+
+Curva Precisão–Recall (AP = 0.96)
+O modelo demonstra excelente capacidade de distinguir sentimentos positivos e negativos. O Average Precision de 0.96 mostra que, ao longo de diferentes thresholds de decisão, o trade-off entre Precisão e Recall se mantém muito favorável. Isto significa que o classificador consegue identificar a maioria dos reviews positivos sem introduzir muitos falsos positivos.
+
+Distribuição das probabilidades previstas
+A distribuição das probabilidades está bem separada entre classes:
+
+Reviews negativas concentram-se em valores próximos de 0.0–0.2.
+
+Reviews positivas concentram-se em valores próximos de 0.8–1.0.
+Existe apenas uma pequena sobreposição na zona de 0.4–0.6, indicando que a maioria das previsões é feita com alta confiança e apenas alguns casos são naturalmente ambíguos.
+
+Matriz de confusão
+
+11,062 negativos e 11,178 positivos foram corretamente classificados.
+
+Apenas 1,438 falsos positivos e 1,322 falsos negativos ocorreram.
+Estes valores mostram que o modelo está balanceado e não favorece uma classe em detrimento da outra.
+
+✅ Conclusão
+
+O modelo de Logistic Regression com TF-IDF alcançou desempenho muito robusto no dataset IMDb, com alta precisão e revocação equilibrada. A separação clara das probabilidades confirma que o modelo aprendeu padrões relevantes de linguagem, sendo capaz de generalizar bem para novos dados.
+
+Este resultado demonstra que mesmo um modelo linear simples pode ser altamente eficaz em tarefas de NLP clássicas como análise de sentimentos, quando aliado a boas práticas de pré-processamento e representação de texto (TF-IDF).
